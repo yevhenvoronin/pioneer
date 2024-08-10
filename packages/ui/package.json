@@ -1,10 +1,10 @@
 {
   "name": "@joystream/pioneer",
-  "version": "3.7.1",
+  "version": "3.7.2",
   "license": "GPL-3.0-only",
   "scripts": {
-    "build": "node --max_old_space_size=4096 ./build.js",
-    "build:storybook": "storybook build -o build-storybook",
+    "build": "node init && node --max_old_space_size=4096 ./build.js",
+    "build:storybook": "node init && storybook build -o build-storybook",
     "lint": "yarn lint:prettier --check && yarn lint:eslint --max-warnings=0",
     "lint:eslint": "eslint \"./{src,test}/**/*.{ts,tsx}\"",
     "lint:fix": "yarn lint:eslint --fix && yarn lint:prettier --write --loglevel warn",
@@ -15,7 +15,7 @@
     "queries:generate": "graphql-codegen --config codegen.config.yml && yarn lint:post-codegen",
     "query-node-mocks": "yarn ts-node --transpile-only dev/query-node-mocks/generateMocks.ts",
     "helpers": "yarn ts-node --transpile-only dev/helpers/index.ts",
-    "start": "cross-env NODE_OPTIONS=--max_old_space_size=8192 webpack serve --mode development --progress",
+    "start": "node init && cross-env NODE_OPTIONS=--max_old_space_size=8192 webpack serve --mode development --progress",
     "storybook": "storybook dev -p 6006",
     "i18n:json2csv": "node ./src/services/i18n/utils/converter.js --input=\"./src/services/i18n/dict\" --output=\"./src/services/i18n/utils/csv\"",
     "i18n:csv2json": "node ./src/services/i18n/utils/converter.js --from=csv --input=\"./src/services/i18n/utils/csv\" --output=\"./src/services/i18n/dict\" && yarn prettier \"./src/services/i18n/dict/**/*.json\" --print-width 20 --write --loglevel warn",

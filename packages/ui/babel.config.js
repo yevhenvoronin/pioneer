@@ -5,4 +5,4 @@ module.exports = {
     ['babel-plugin-import-graphql', { runtime: true }],
     ['babel-plugin-styled-components', { displayName: true, fileName: false }],
   ],
-}
+};

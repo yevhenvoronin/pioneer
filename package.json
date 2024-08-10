@@ -12,12 +12,12 @@
   "scripts": {
     "lint": "wsrun -x @joystream/markdown-editor -c lint",
     "lint:fix": "wsrun -x @joystream/markdown-editor -c lint:fix",
-    "build": "wsrun --fast-exit --package @joystream/pioneer -c build",
-    "build:storybook": "wsrun --fast-exit --stages -p @joystream/markdown-editor -c build && wsrun -p @joystream/pioneer -c build:storybook",
+    "build": "node init && wsrun --fast-exit --package @joystream/pioneer -c build",
+    "build:storybook": "node init && wsrun --fast-exit --stages -p @joystream/markdown-editor -c build && wsrun -p @joystream/pioneer -c build:storybook",
     "storybook": "wsrun --exclude-missing -c storybook",
     "test": "wsrun --fast-exit --exclude-missing -c test",
     "test-storybook": "wsrun --package @joystream/pioneer -c test-storybook",
-    "start": "wsrun --package @joystream/pioneer -c start",
+    "start": "node init && wsrun --package @joystream/pioneer -c start",
     "prepare": "husky install"
   },
   "dependencies": {

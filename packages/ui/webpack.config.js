@@ -139,4 +139,4 @@ module.exports = (env, argv) => {
       },
     },
   }
-}
+};
